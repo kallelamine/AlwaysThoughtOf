@@ -1,10 +1,24 @@
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "../Button";
+
+const MESSAGE = "I’m bad at saying serious things, but yeah… you matter to me. I wanted to make something a little different for you, just to remind you how much you mean to me. Thank you for being my person. Thank you for the laughs, the patience, and for sharing your world with me. You are genuinely wonderful, and I hope this little surprise made you smile today. 🍯 ❤️ YOU’RE SO SPECIAL TO ME.🩷🥹";
 
 export default function MessageScreen({ onNext }) {
     const [isOpen, setIsOpen] = useState(false);
+    const [typedLength, setTypedLength] = useState(0);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        setTypedLength(0);
+    }, [isOpen]);
+
+    useEffect(() => {
+        if (!isOpen || typedLength >= MESSAGE.length) return;
+        const t = setTimeout(() => setTypedLength((n) => n + 1), 35);
+        return () => clearTimeout(t);
+    }, [isOpen, typedLength]);
 
     return (
         <motion.div
@@ -37,11 +51,12 @@ export default function MessageScreen({ onNext }) {
 
                     <h3 className="font-dancing text-3xl font-medium text-rose-500/85 mb-4">For you,</h3>
 
-                    <div className="text-gray-700 leading-relaxed whitespace-pre-wrap max-h-67 overflow-auto">
-                        <p>
-                            I wanted to make something a little different for you, just to remind you how much you mean to me.
-                            Thank you for being my person. Thank you for the laughs, the patience, and for sharing your world with me.
-                            You are genuinely wonderful, and I hope this little surprise made you smile today.
+                    <div className="text-gray-900 leading-relaxed max-h-67 overflow-auto">
+                        <p className="min-h-[4.5rem]">
+                            {MESSAGE.slice(0, typedLength)}
+                            {typedLength < MESSAGE.length && (
+                                <span className="inline-block w-0.5 h-4 bg-gray-900 ml-0.5 align-middle animate-pulse" aria-hidden />
+                            )}
                         </p>
                     </div>
                     <motion.div
@@ -49,7 +64,7 @@ export default function MessageScreen({ onNext }) {
                         animate={{ opacity: 1 }}
                         transition={{ delay: 1 }}>
                         <Button onClick={onNext} className="mx-auto mt-8">
-                            One last thing
+                            Something sweet
                         </Button>
                     </motion.div>
                 </motion.div>

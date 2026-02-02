@@ -6,6 +6,9 @@ export default function IntroScreen({ onNext }) {
     <motion.div
       className="flex flex-col items-center justify-center relative text-center "
     >
+      <p className="text-2xl md:text-3xl font-dancing font-medium text-rose-500/90 tracking-wide mb-1">
+        Oumayma
+      </p>
       <motion.div >
         <h1 className="text-4xl md:text-5xl font-dancing font-semibold text-rose-500/85 tracking-wide">
           Just for you

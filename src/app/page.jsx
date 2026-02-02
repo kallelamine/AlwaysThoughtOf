@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import IntroScreen from "@/components/screens/IntroScreen";
 import ComplimentsScreen from "@/components/screens/ComplimentsScreen";
 import MessageScreen from "@/components/screens/MessageScreen";
+import CheckingSmileScreen from "@/components/screens/CheckingSmileScreen";
+import ReportScreen from "@/components/screens/ReportScreen";
 import OutroScreen from "@/components/screens/OutroScreen";
 
 export default function Home() {
@@ -12,9 +14,13 @@ export default function Home() {
 
   const screens = [
     <IntroScreen key="intro" onNext={() => setCurrentScreen(1)} />,
-    <ComplimentsScreen key="compliments" onNext={() => setCurrentScreen(2)} />,
-    <MessageScreen key="message" onNext={() => setCurrentScreen(3)} />,
-    <OutroScreen key="outro" />
+    <CheckingSmileScreen key="checking" onNext={() => setCurrentScreen(2)} />,
+    <ReportScreen key="report" onNext={() => setCurrentScreen(3)} />,
+    <ComplimentsScreen key="compliments" onNext={() => setCurrentScreen(4)} />,
+    <MessageScreen key="message" onNext={() => setCurrentScreen(5)} />,
+    <OutroScreen key="outro2" mainText="I really want good things for you" subText="Always, Always, Always.." buttonText="One more thing" onNext={() => setCurrentScreen(6)} />,
+    <OutroScreen key="outro0" mainText="You mean a lot to me" subText="I just wanted you to know." buttonText="Just one more 💕" onNext={() => setCurrentScreen(7)} />,
+    <OutroScreen key="outro1" mainText="You mean a lot to me" subText="More than you probably realize" />,
   ]
   return (
     <div className="min-h-screen flex items-center justify-center overflow-hidden" >
@@ -34,13 +40,13 @@ export default function Home() {
 
       {/* Watermark */}
       <motion.div
-        initial={{ x: 100, opacity: 0 }}
-        animate={{ x: 0, opacity: 1 }}
+        initial={{ y: 20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{
           duration: 1,
         }}
-        className="fixed bottom-4 right-4 text-sm text-black/40 pointer-events-none z-50 font-light">
-        @anujbuilds
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 text-sm text-black/40 pointer-events-none z-50 font-light text-center whitespace-nowrap">
+        🩷 From Amine Kallel To Oumayma Dridi 🩷
       </motion.div>
     </div >
   );

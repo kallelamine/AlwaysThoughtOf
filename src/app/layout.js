@@ -7,7 +7,7 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: "You're the best!",
+  title: "You matter more than you know!",
   description: "A cute little website filled with compliments, surprises, and a heartfelt message made just for you.",
 };
 
